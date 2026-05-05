@@ -1,0 +1,23 @@
+<div id="<%= dom_id course %>" class="w-full sm:w-auto my-5 space-y-5">
+  <div>
+    <strong class="block font-medium mb-1">Title:</strong>
+    <%= course.title %>
+  </div>
+  <% if course.curriculum.present? %>
+    <div>
+      <strong class="block font-medium mb-1">Curriculum:</strong>
+      <%= course.curriculum %>
+    </div>
+  <% end %>
+  <div>
+    <strong class="block font-medium mb-1">Price:</strong>
+    <%= course.price %>
+  </div>
+  <% if course.image.attached? %>
+    <div>
+      <strong class="block font-medium mb-1">Image:</strong>
+      <%= image_tag course.image, class: "w-48 h-auto rounded-md" %>
+      <%= link_to course.image.filename, course.image, class: "block mt-1 text-sm text-gray-700 underline hover:no-underline" %>
+    </div>
+  <% end %>
+</div>

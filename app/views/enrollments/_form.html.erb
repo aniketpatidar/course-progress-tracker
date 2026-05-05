@@ -1,0 +1,24 @@
+<%= form_with(model: enrollment, class: "contents") do |form| %>
+  <% if enrollment.errors.any? %>
+    <div class="bg-red-50 text-red-500 px-3 py-2 font-medium rounded-md mt-3 mb-5">
+      <h2><%= pluralize(enrollment.errors.count, "error") %> prohibited this enrollment from being saved:</h2>
+      <ul class="list-disc ml-6">
+        <% enrollment.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="my-5">
+    <%= form.label :course_id, "Course", class: "block font-medium mb-1" %>
+    <%= form.select :course_id,
+      @courses.map { |c| [c.title, c.id] },
+      { include_blank: "Select a course" },
+      class: "block shadow-sm rounded-md border border-gray-400 focus:outline-blue-600 px-3 py-2 w-full" %>
+  </div>
+
+  <div class="inline">
+    <%= form.submit class: "rounded-md px-3.5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-medium cursor-pointer" %>
+  </div>
+<% end %>
