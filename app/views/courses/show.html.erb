@@ -1,0 +1,67 @@
+<% content_for :title, @course.title %>
+
+<div class="md:w-2/3 w-full">
+  <% if notice.present? %>
+    <p class="py-2 px-3 bg-green-50 mb-5 text-green-500 font-medium rounded-md inline-block" id="notice"><%= notice %></p>
+  <% end %>
+
+  <%= render @course %>
+
+  <% if @enrollment %>
+    <%= button_to "Unenroll", @enrollment, method: :delete,
+      class: "mb-4 rounded-md px-3.5 py-2.5 text-red-600 bg-red-50 hover:bg-red-100 font-medium cursor-pointer",
+      data: { turbo_confirm: "Unenroll from this course?" } %>
+  <% else %>
+    <%= button_to "Enroll in this course",
+      enrollments_path,
+      params: { enrollment: { course_id: @course.id } },
+      class: "mb-4 rounded-md px-3.5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-medium cursor-pointer" %>
+  <% end %>
+
+  <% if @enrollment && @lessons.any? %>
+    <div class="my-6">
+      <div class="flex justify-between text-sm font-medium mb-1">
+        <span>Your progress</span>
+        <span><%= @enrollment.completed_lessons_count %> / <%= @lessons.count %> lessons</span>
+      </div>
+      <div class="w-full bg-gray-200 rounded-full h-3">
+        <div class="bg-blue-600 h-3 rounded-full transition-all" style="width: <%= @enrollment.progress_percentage %>%"></div>
+      </div>
+      <p class="text-sm text-gray-500 mt-1"><%= @enrollment.progress_percentage %>% complete</p>
+    </div>
+  <% end %>
+
+  <% if @lessons.any? %>
+    <div class="my-6">
+      <div class="flex justify-between items-center mb-3">
+        <h2 class="font-bold text-2xl">Curriculum</h2>
+        <%= link_to "Add Lesson", new_course_lesson_path(@course), class: "rounded-md px-3 py-2 bg-blue-600 hover:bg-blue-500 text-white text-sm font-medium" %>
+      </div>
+      <ol class="divide-y divide-gray-200 border border-gray-200 rounded-md">
+        <% @lessons.each_with_index do |lesson, i| %>
+          <li class="flex items-center justify-between px-4 py-3 hover:bg-gray-50">
+            <div class="flex items-center gap-3">
+              <% if @completed_ids&.include?(lesson.id) %>
+                <span class="flex items-center justify-center w-6 h-6 rounded-full bg-green-100 text-green-600 text-xs font-bold">&#10003;</span>
+              <% else %>
+                <span class="flex items-center justify-center w-6 h-6 rounded-full bg-gray-100 text-gray-500 text-xs font-medium"><%= i + 1 %></span>
+              <% end %>
+              <%= link_to lesson.title, course_lesson_path(@course, lesson), class: "font-medium hover:underline" %>
+            </div>
+          </li>
+        <% end %>
+      </ol>
+    </div>
+  <% else %>
+    <div class="my-6 flex justify-between items-center">
+      <p class="text-gray-400 italic">No lessons yet.</p>
+      <%= link_to "Add Lesson", new_course_lesson_path(@course), class: "rounded-md px-3 py-2 bg-blue-600 hover:bg-blue-500 text-white text-sm font-medium" %>
+    </div>
+  <% end %>
+
+  <div class="flex flex-wrap gap-2 mt-4">
+    <%= link_to "Edit this course", edit_course_path(@course), class: "rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
+    <%= link_to "Back to courses", courses_path, class: "rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
+    <%= button_to "Destroy this course", @course, method: :delete, form_class: "inline-block", class: "rounded-md px-3.5 py-2.5 text-white bg-red-600 hover:bg-red-500 font-medium cursor-pointer", data: { turbo_confirm: "Are you sure?" } %>
+  </div>
+</div>
