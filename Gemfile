@@ -64,4 +64,4 @@ end
 
 gem "tailwindcss-rails", "~> 4.4"
 
-gem "lexxy", "~> 0.9.11.beta"
+gem "lexxy", "~> 0.9.17"
